@@ -1,0 +1,94 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 40px;
+  transition: 0.4s;
+}
+
+.light {
+  background: #f4f6f9;
+  color: #222;
+}
+
+.dark {
+  background: #1b1b1b;
+  color: white;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.toggle-btn {
+  display: block;
+  margin: 0 auto 30px;
+  padding: 10px 20px;
+  border: none;
+  background: royalblue;
+  color: white;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.card {
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 5px 15px rgba(0,0,0,.15);
+}
+
+.dark .card {
+  background: #2c2c2c;
+}
+
+.card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form {
+  display: grid;
+  gap: 15px;
+}
+
+.form input,
+.form textarea,
+.form select {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  font-size: 15px;
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  background: #444;
+  color: white;
+  border: 1px solid #666;
+}
+
+textarea {
+  resize: none;
+  height: 90px;
+}
+
+@media (max-width: 768px) {
+  .app {
+    padding: 20px;
+  }
+
+  .card {
+    width: 100%;
+  }
+}

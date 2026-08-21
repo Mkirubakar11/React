@@ -1,0 +1,372 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #eef2ff;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.app {
+  min-height: 100vh;
+  padding: 50px 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      rgba(99, 102, 241, 0.25),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 85%,
+      rgba(139, 92, 246, 0.22),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #eef2ff,
+      #f8fafc
+    );
+}
+
+/* =========================
+   FORM CARD
+========================= */
+
+.form-card {
+  width: 900px;
+  max-width: 100%;
+
+  padding: 45px;
+
+  border-radius: 28px;
+
+  background: rgba(255, 255, 255, 0.85);
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 25px 70px rgba(30, 41, 59, 0.15);
+
+  animation: formAppear 0.7s ease;
+}
+
+@keyframes formAppear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.form-header {
+  text-align: center;
+
+  margin-bottom: 35px;
+}
+
+.form-header p {
+  color: #6366f1;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 5px;
+
+  margin-bottom: 10px;
+}
+
+.form-header h1 {
+  color: #172554;
+
+  font-size: 38px;
+
+  margin-bottom: 8px;
+
+  letter-spacing: -1px;
+}
+
+.form-header span {
+  color: #64748b;
+
+  font-size: 14px;
+}
+
+/* =========================
+   SUCCESS MESSAGE
+========================= */
+
+.success-message {
+  padding: 14px 18px;
+
+  margin-bottom: 25px;
+
+  border-radius: 12px;
+
+  background: #ecfdf5;
+
+  border: 1px solid #a7f3d0;
+
+  color: #047857;
+
+  text-align: center;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  animation: success 0.4s ease;
+}
+
+@keyframes success {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================
+   FORM
+========================= */
+
+form {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 22px 25px;
+}
+
+/* =========================
+   FORM GROUP
+========================= */
+
+.form-group {
+  display: flex;
+
+  flex-direction: column;
+}
+
+.form-group label {
+  color: #334155;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  margin-bottom: 8px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+
+  padding: 13px 15px;
+
+  border: 1px solid #dbe3ef;
+
+  border-radius: 11px;
+
+  outline: none;
+
+  background: #f8fafc;
+
+  color: #1e293b;
+
+  font-size: 14px;
+
+  font-family: inherit;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  background: white;
+
+  border-color: #6366f1;
+
+  box-shadow:
+    0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+/* Textarea */
+
+.form-group textarea {
+  resize: vertical;
+
+  min-height: 90px;
+}
+
+/* =========================
+   VALIDATION
+========================= */
+
+.form-group small {
+  margin-top: 6px;
+
+  color: #dc2626;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button-group {
+  grid-column: 1 / -1;
+
+  display: flex;
+
+  gap: 15px;
+
+  margin-top: 10px;
+}
+
+.button-group button {
+  flex: 1;
+
+  padding: 14px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Register */
+
+.submit-btn {
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #4f46e5,
+      #7c3aed
+    );
+
+  box-shadow:
+    0 10px 25px rgba(79, 70, 229, 0.25);
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 15px 30px rgba(79, 70, 229, 0.35);
+}
+
+/* Reset */
+
+.reset-btn {
+  color: #475569;
+
+  background: #e2e8f0;
+}
+
+.reset-btn:hover {
+  transform: translateY(-3px);
+
+  background: #cbd5e1;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+  .app {
+    padding: 25px 15px;
+  }
+
+  .form-card {
+    padding: 30px 22px;
+
+    border-radius: 22px;
+  }
+
+  .form-header h1 {
+    font-size: 30px;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+  }
+
+  .button-group {
+    grid-column: auto;
+
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 400px) {
+
+  .form-card {
+    padding: 25px 17px;
+  }
+
+  .form-header h1 {
+    font-size: 27px;
+  }
+
+  .form-header p {
+    letter-spacing: 3px;
+  }
+}

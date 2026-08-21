@@ -1,0 +1,736 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: #dcefff;
+  color: #243447;
+}
+
+/* =================================
+   HEAVEN BACKGROUND
+================================= */
+
+.heaven {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px;
+
+  background:
+    radial-gradient(
+      circle at 50% 5%,
+      #ffffff 0%,
+      #eaf7ff 28%,
+      transparent 55%
+    ),
+    linear-gradient(
+      180deg,
+      #bde4ff 0%,
+      #dff3ff 45%,
+      #f9fcff 100%
+    );
+
+  perspective: 1500px;
+}
+
+/* =================================
+   SUN
+================================= */
+
+.sun {
+  position: absolute;
+
+  width: 240px;
+  height: 240px;
+
+  top: -90px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      #fffdf0 20%,
+      #fff3b0 50%,
+      #ffe28a 70%,
+      transparent 72%
+    );
+
+  filter: blur(1px);
+
+  box-shadow:
+    0 0 50px #fff1a8,
+    0 0 130px rgba(255, 222, 120, 0.55),
+    0 0 220px rgba(255, 255, 255, 0.7);
+
+  animation: sunGlow 5s ease-in-out infinite;
+}
+
+@keyframes sunGlow {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+
+  50% {
+    transform: translateX(-50%) scale(1.08);
+  }
+}
+
+/* =================================
+   CLOUDS
+================================= */
+
+.cloud {
+  position: absolute;
+
+  width: 300px;
+  height: 80px;
+
+  border-radius: 100px;
+
+  background: rgba(255, 255, 255, 0.65);
+
+  filter: blur(2px);
+
+  box-shadow:
+    40px -20px 0 rgba(255, 255, 255, 0.6),
+    90px 5px 0 rgba(255, 255, 255, 0.55),
+    -50px 10px 0 rgba(255, 255, 255, 0.5);
+
+  animation: cloudMove 25s linear infinite;
+}
+
+.cloud-one {
+  top: 18%;
+  left: -350px;
+}
+
+.cloud-two {
+  top: 65%;
+  right: -350px;
+
+  transform: scale(0.8);
+
+  animation-duration: 32s;
+  animation-delay: 5s;
+}
+
+.cloud-three {
+  top: 38%;
+  left: -400px;
+
+  transform: scale(0.55);
+
+  opacity: 0.55;
+
+  animation-duration: 38s;
+  animation-delay: 10s;
+}
+
+@keyframes cloudMove {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(100vw + 500px));
+  }
+}
+
+/* =================================
+   BIRDS
+================================= */
+
+.birds {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+.bird {
+  position: absolute;
+
+  color: rgba(65, 91, 110, 0.6);
+
+  font-family: Arial, sans-serif;
+
+  font-size: 48px;
+
+  font-weight: bold;
+
+  animation: birdFly 18s linear infinite;
+}
+
+.bird-one {
+  top: 20%;
+  left: -10%;
+
+  animation-duration: 18s;
+}
+
+.bird-two {
+  top: 32%;
+  left: -20%;
+
+  font-size: 32px;
+
+  animation-duration: 22s;
+  animation-delay: 3s;
+}
+
+.bird-three {
+  top: 13%;
+  left: -15%;
+
+  font-size: 25px;
+
+  animation-duration: 25s;
+  animation-delay: 6s;
+}
+
+.bird-four {
+  top: 50%;
+  left: -20%;
+
+  font-size: 38px;
+
+  animation-duration: 20s;
+  animation-delay: 9s;
+}
+
+@keyframes birdFly {
+  0% {
+    left: -15%;
+    transform:
+      translateY(0)
+      rotate(-8deg)
+      scale(0.8);
+  }
+
+  25% {
+    transform:
+      translateY(-35px)
+      rotate(5deg)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translateY(20px)
+      rotate(-4deg)
+      scale(0.9);
+  }
+
+  75% {
+    transform:
+      translateY(-30px)
+      rotate(7deg)
+      scale(1);
+  }
+
+  100% {
+    left: 110%;
+    transform:
+      translateY(10px)
+      rotate(-5deg)
+      scale(0.8);
+  }
+}
+
+/* =================================
+   SPARKLES
+================================= */
+
+.spark {
+  position: absolute;
+
+  color: #d4a93a;
+
+  font-size: 18px;
+
+  opacity: 0.7;
+
+  animation: sparkle 4s ease-in-out infinite;
+}
+
+.spark-one {
+  top: 20%;
+  left: 18%;
+}
+
+.spark-two {
+  top: 65%;
+  left: 12%;
+
+  animation-delay: 1s;
+}
+
+.spark-three {
+  top: 28%;
+  right: 15%;
+
+  animation-delay: 2s;
+}
+
+.spark-four {
+  bottom: 18%;
+  right: 20%;
+
+  animation-delay: 3s;
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.7) rotate(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.3) rotate(90deg);
+  }
+}
+
+/* =================================
+   MAIN CARD
+================================= */
+
+.intro-card {
+  position: relative;
+
+  width: 800px;
+  min-height: 590px;
+
+  padding: 65px;
+
+  border-radius: 30px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.82),
+      rgba(255, 255, 255, 0.52)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+
+  backdrop-filter: blur(25px);
+
+  box-shadow:
+    0 40px 100px rgba(72, 118, 150, 0.25),
+    0 10px 30px rgba(255, 255, 255, 0.8),
+    inset 0 1px 2px white;
+
+  transform-style: preserve-3d;
+
+  animation: cardFloat 6s ease-in-out infinite;
+
+  transition:
+    transform 0.7s ease,
+    box-shadow 0.7s ease;
+
+  z-index: 5;
+}
+
+/* golden border */
+
+.intro-card::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: 30px;
+
+  border: 1px solid rgba(210, 170, 70, 0.35);
+
+  pointer-events: none;
+}
+
+/* 3D hover */
+
+.intro-card:hover {
+  transform:
+    rotateX(4deg)
+    rotateY(-4deg)
+    translateY(-12px);
+
+  box-shadow:
+    0 55px 120px rgba(72, 118, 150, 0.3),
+    0 0 80px rgba(255, 255, 255, 0.5),
+    inset 0 1px 2px white;
+}
+
+@keyframes cardFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* =================================
+   HALO
+================================= */
+
+.halo {
+  position: absolute;
+
+  top: 22px;
+  left: 32px;
+
+  color: #c9a548;
+
+  font-size: 24px;
+
+  text-shadow:
+    0 0 15px rgba(201, 165, 72, 0.6);
+
+  animation: haloPulse 3s ease-in-out infinite;
+}
+
+@keyframes haloPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =================================
+   CONTACT
+================================= */
+
+.contact-info {
+  position: absolute;
+
+  top: 28px;
+  right: 35px;
+
+  text-align: right;
+
+  z-index: 10;
+}
+
+.contact-info p {
+  color: #718096;
+
+  font-size: 10px;
+
+  margin: 6px 0;
+
+  letter-spacing: 0.7px;
+}
+
+.contact-info p:first-child {
+  color: #a78332;
+}
+
+/* =================================
+   CONTENT
+================================= */
+
+.card-content {
+  position: relative;
+
+  z-index: 5;
+
+  transform: translateZ(55px);
+}
+
+.small-title {
+  color: #8293a1;
+
+  font-size: 10px;
+
+  letter-spacing: 7px;
+
+  margin-bottom: 14px;
+}
+
+/* =================================
+   NAME
+================================= */
+
+.intro-card h1 {
+  font-size: 72px;
+
+  line-height: 1;
+
+  font-weight: 800;
+
+  letter-spacing: -4px;
+
+  color: #243447;
+
+  text-shadow:
+    0 5px 15px rgba(255, 255, 255, 0.8);
+}
+
+.intro-card h1 span {
+  color: #c19a3d;
+
+  text-shadow:
+    0 0 18px rgba(193, 154, 61, 0.35);
+}
+
+/* =================================
+   ROLE
+================================= */
+
+.role {
+  display: inline-block;
+
+  margin-top: 18px;
+
+  padding: 9px 16px;
+
+  border: 1px solid rgba(171, 136, 55, 0.4);
+
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, 0.35);
+
+  color: #98772c;
+
+  font-size: 10px;
+
+  letter-spacing: 4px;
+
+  font-weight: 700;
+}
+
+/* =================================
+   LINE
+================================= */
+
+.line {
+  width: 100%;
+
+  height: 1px;
+
+  margin: 35px 0 25px;
+
+  background: rgba(80, 105, 125, 0.15);
+
+  position: relative;
+}
+
+.line::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: -1px;
+
+  width: 110px;
+  height: 2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #c29b3f,
+      #f1d27a
+    );
+
+  box-shadow:
+    0 0 12px rgba(194, 155, 63, 0.4);
+}
+
+/* =================================
+   INFO GRID
+================================= */
+
+.info-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 15px;
+}
+
+.info-item {
+  position: relative;
+
+  min-height: 105px;
+
+  padding: 21px;
+
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.55),
+      rgba(235, 246, 252, 0.4)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+
+  box-shadow:
+    0 8px 25px rgba(72, 118, 150, 0.08);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
+}
+
+.info-item:hover {
+  transform:
+    translateZ(25px)
+    translateY(-6px);
+
+  background:
+    rgba(255, 255, 255, 0.75);
+
+  box-shadow:
+    0 15px 35px rgba(72, 118, 150, 0.15);
+}
+
+/* =================================
+   LABEL
+================================= */
+
+.info-item span,
+.goal span {
+  display: block;
+
+  color: #a78332;
+
+  font-size: 9px;
+
+  letter-spacing: 3px;
+
+  font-weight: 800;
+
+  margin-bottom: 9px;
+}
+
+.info-item p {
+  color: #536575;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+/* =================================
+   CAREER GOAL
+================================= */
+
+.goal {
+  margin-top: 20px;
+
+  padding: 20px;
+
+  border-left: 2px solid #c29b3f;
+
+  border-radius: 0 14px 14px 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.5),
+      rgba(255, 255, 255, 0.2)
+    );
+}
+
+.goal p {
+  color: #607180;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 750px) {
+
+  .heaven {
+    padding: 20px;
+
+    align-items: flex-start;
+
+    padding-top: 30px;
+  }
+
+  .sun {
+    width: 150px;
+    height: 150px;
+
+    top: -50px;
+  }
+
+  .intro-card {
+    width: 100%;
+
+    min-height: auto;
+
+    padding: 35px 25px;
+
+    border-radius: 24px;
+  }
+
+  .contact-info {
+    position: static;
+
+    text-align: left;
+
+    margin-bottom: 30px;
+  }
+
+  .intro-card h1 {
+    font-size: 45px;
+
+    letter-spacing: -3px;
+  }
+
+  .role {
+    font-size: 9px;
+
+    letter-spacing: 3px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+
+    gap: 13px;
+  }
+
+  .info-item {
+    min-height: auto;
+  }
+
+  .bird {
+    font-size: 28px;
+  }
+}
